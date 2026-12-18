@@ -33,8 +33,17 @@ class AppPages {
       page: () => const StudentsScreen(),
       middlewares: [AuthGuardMiddleware()],
       binding: BindingsBuilder(() {
-        Get.lazyPut(() => StudentRepository(Get.find()));
-        Get.lazyPut(() => StudentController(Get.find(), Get.find()));
+        Get.lazyPut(
+          () => StudentRepository(Get.find(), Get.find(), Get.find()),
+        );
+        Get.lazyPut(
+          () => StudentController(
+            Get.find(),
+            Get.find(),
+            Get.find(),
+            Get.find(),
+          ),
+        );
       }),
     ),
   ];
